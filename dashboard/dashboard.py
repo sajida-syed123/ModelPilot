@@ -153,7 +153,13 @@ elif page == "Monitoring":
 
     if history.status_code == 200:
         st.write("### Prediction History")
-        st.json(history.json())
+        history_data = history.json()
+
+    if history_data.get("history"):
+        history_df = pd.DataFrame(history_data["history"])
+        st.dataframe(history_df, use_container_width=True)
+    else:
+        st.info("No prediction history available.")
 
 # Data Drift
 elif page == "Data Drift":
