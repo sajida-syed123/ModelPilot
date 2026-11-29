@@ -4,6 +4,19 @@
 
 ModelPilot is an MLOps platform that automates machine learning model training, evaluation, deployment, version management, prediction, and monitoring.
 
+
+## 📸 Project Screenshots
+
+### Dashboard Overview
+![ModelPilot Overview](screenshots/modelpilot_overview.png.jpg)
+
+### Flower Prediction
+![ModelPilot Prediction](screenshots/modelpilot_prediction.png.jpg)
+
+### Prediction Monitoring
+![ModelPilot Monitoring](screenshots/modelpilot_monitoring.png.jpg)
+
+
 ## 🚀 Features
 
 - Automated ML model training
