@@ -1,0 +1,24 @@
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+
+# MLflow
+mlruns/
+mlflow.db
+
+# Temporary files
+.pytest_cache/
+*.log
+
+# VS Code
+.vscode/
