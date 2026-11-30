@@ -1,0 +1,11 @@
+study_hours,attendance,previous_marks,final_result
+2,60,45,Fail
+3,65,50,Fail
+4,70,55,Pass
+5,75,60,Pass
+6,80,65,Pass
+7,85,75,Pass
+8,90,85,Pass
+1,50,30,Fail
+3,55,40,Fail
+6,95,80,Pass

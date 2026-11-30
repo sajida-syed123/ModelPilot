@@ -16,6 +16,7 @@ from app.monitoring import (
     get_metrics
 )
 import pandas as pd
+import joblib
 import logging
 
 # Configure logging
@@ -56,6 +57,10 @@ class PredictionInput(BaseModel):
     petal_length: float = Field(gt=1.0, le=7.0)
     petal_width: float = Field(gt=0.1, le=3.0)
 
+class StudentPredictionInput(BaseModel):
+    study_hours: float = Field(ge=0, le=24)
+    attendance: float = Field(ge=0, le=100)
+    previous_marks: float = Field(ge=0, le=100)
 
 # Home endpoint
 @app.get("/")
@@ -132,6 +137,50 @@ def predict(data: PredictionInput):
             status_code=500,
             detail="Prediction failed. Please try again."
         )
+    
+
+# Student Prediction Endpoint
+@app.post("/predict-student")
+def predict_student(data: StudentPredictionInput):
+    try:
+        # Load the separately trained student model
+        model_path = os.path.join(
+            os.path.dirname(os.path.dirname(__file__)),
+            "models",
+            "student_model.pkl"
+        )
+
+        student_model = joblib.load(model_path)
+
+        # Prepare student input
+        input_data = pd.DataFrame([{
+            "study_hours": data.study_hours,
+            "attendance": data.attendance,
+            "previous_marks": data.previous_marks
+        }])
+
+        # Make prediction
+        prediction = student_model.predict(input_data)[0]
+
+        logger.info(f"Student prediction: {prediction}")
+
+        return {
+            "prediction": str(prediction),
+            "model": "Student Decision Tree",
+            "input": {
+                "study_hours": data.study_hours,
+                "attendance": data.attendance,
+                "previous_marks": data.previous_marks
+            }
+        }
+
+    except Exception:
+        logger.exception("Student prediction failed.")
+        raise HTTPException(
+            status_code=500,
+            detail="Student prediction failed. Please try again."
+        )
+
 
 @app.get("/monitoring")
 def monitoring_dashboard():

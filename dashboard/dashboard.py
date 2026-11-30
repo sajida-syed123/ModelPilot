@@ -36,6 +36,7 @@ page = st.sidebar.radio(
     [
         "Overview",
         "Make Prediction",
+        "Student Prediction",
         "Model Registry",
         "Monitoring",
         "Data Drift",
@@ -240,3 +241,52 @@ elif page == "Model Rollback":
             st.json(response.json())
         else:
             st.error(response.text)
+
+# Student Prediction
+if page == "Student Prediction":
+
+    st.title("Student Performance Prediction")
+    st.write("Predict whether a student will Pass or Fail.")
+
+    study_hours = st.number_input(
+        "Study Hours", min_value=0.0, max_value=24.0, value=6.0
+    )
+
+    attendance = st.number_input(
+        "Attendance (%)", min_value=0.0,
+        max_value=100.0, value=80.0
+    )
+
+    previous_marks = st.number_input(
+        "Previous Marks", min_value=0.0,
+        max_value=100.0, value=65.0
+    )
+
+    if st.button("Predict Student Result"):
+
+        import requests
+
+        payload = {
+            "study_hours": study_hours,
+            "attendance": attendance,
+            "previous_marks": previous_marks
+        }
+
+        try:
+            response = requests.post(
+                "http://127.0.0.1:8000/predict-student",
+                json=payload,
+                timeout=10
+            )
+
+            if response.status_code == 200:
+                result = response.json()
+                st.success(
+                    f"Predicted Result: {result['prediction']}"
+                )
+                st.info(f"Model: {result['model']}")
+            else:
+                st.error(f"API Error: {response.text}")
+
+        except requests.exceptions.RequestException:
+            st.error("Could not connect to ModelPilot API.")
